@@ -1,6 +1,6 @@
 # Universal Headless CLI Execution Playbook
 
-This guide details how to programmatically invoke OpenAI Codex, Google Antigravity (AGY, native or WSL), and Anthropic Claude Code non-interactively using the production-grade runners located in `skills/`.
+This guide details how to programmatically invoke OpenAI Codex, Google Antigravity (AGY, native or WSL), Anthropic Claude Code, and OpenCode non-interactively using the production-grade runners located in `skills/`.
 
 ---
 
@@ -9,11 +9,13 @@ This guide details how to programmatically invoke OpenAI Codex, Google Antigravi
 | Provider | Headless CLI Subcommand | Runner Script Path | Default Model | Primary Strengths |
 |---|---|---|---|---|
 | **OpenAI Codex** | `codex exec` | `skills/codex-headless/scripts/codex_headless.py` | `gpt-6.2-sol` | Complex algorithms, deterministic simulation, deep math |
+| **OpenAI Codex (WSL)** | `codex exec` (WSL) | `skills/codex-wsl-headless/scripts/codex_wsl_headless.py` | `gpt-6.2-sol` | WSL execution from Windows/WSL with `git.exe`/`dotnet.exe` guidance |
 | **Google Antigravity** | `agy -p` | `skills/agy-headless/scripts/agy_headless.py` | `gemini-3.8-flash-medium` | High-speed execution, low quota cost, Unity automation |
-| **Antigravity (WSL)** | `wsl -e bash -l -s` → `agy -p` | `skills/agy-wsl-headless/scripts/agy_wsl_headless.py` | *(uses `agy` default)* | WSL execution and native `swarm` orchestration |
+| **Antigravity (WSL)** | `wsl -e bash -l -s` → `agy -p` | `skills/agy-wsl-headless/scripts/agy_wsl_headless.py` | `gemini-4-helium-high` | WSL execution and native `swarm` orchestration |
 | **Anthropic Claude** | `claude -p` | `skills/claude-headless/scripts/claude_headless.py` | `claude-sonnet-5-5` | Architecture design, PR reviews, project management |
+| **OpenCode** | `opencode run` | `skills/opencode-headless/scripts/opencode_headless.py` | `openai/gpt-6.3-astra` | Cross-provider routing, `#variant` effort syntax, git worktree isolation |
 
-> **Cross-agent rule:** Deploy headless runners only to *other* agents (e.g. Claude receives `agy-headless` + `codex-headless`, Codex receives `agy-headless` + `claude-headless`, Antigravity receives `claude-headless` + `codex-headless`).
+> **Cross-agent rule:** Deploy headless runners only to *other* agents (e.g. Claude receives `agy-headless` + `codex-headless` + `codex-wsl-headless`, Codex receives `agy-headless` + `claude-headless` + `opencode-headless`, Antigravity receives `claude-headless` + `codex-headless`, OpenCode receives `claude-headless` + `codex-headless` + `codex-wsl-headless`).
 
 ---
 
@@ -25,6 +27,7 @@ Windows imposes a limit (~32,767 characters) on process command lines. Passing e
   - `codex_headless.py` and `claude_headless.py` (>16k chars) pipe the prompt via `stdin`.
   - `agy_headless.py` (>16k chars) writes the prompt to `prompt.md`, adds `--add-dir <run_dir>`, and instructs the agent to read the prompt file.
   - `agy_wsl_headless.py` always writes `prompt.md` and reads it inside WSL (`PROMPT_TEXT=$(cat ...)`).
+  - `codex_wsl_headless.py` writes `prompt.md` and redirects it into `codex exec -` inside WSL via `dispatch.sh`.
 
 ### B. Decoupled Stdin
 Claude Code (`claude -p`) polls stdin for 3 seconds if not redirected, printing:
@@ -47,8 +50,8 @@ python skills/codex-headless/scripts/codex_headless.py [OPTIONS] [PROMPT]
 ```
 
 - `--prompt-file`: Path to prompt file (alternative to positional `PROMPT` or `-` for stdin).
-- `-m, --model`: `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6-luna`.
-- `-e, --effort`: `low`, `medium`, `high`, `xhigh`, `max`, `ultra`.
+- `-m, --model`: `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6-luna`.
+- `-e, --effort`: `low`, `medium`, `high`, `xhigh`, `max`, `ultra`, `persistent`.
 - `-s, --sandbox`:
   - `read-only`: Queries, inspections, reviews (no file changes).
   - `workspace-write`: Default. Writes restricted to project folder.
@@ -77,7 +80,38 @@ python "skills/codex-headless/scripts/codex_headless.py" \
 
 ---
 
-## 4. Antigravity Headless Runner (`agy_headless.py`)
+## 4. Codex WSL Headless Runner (`codex_wsl_headless.py`)
+
+### Parameter Matrix
+```bash
+python skills/codex-wsl-headless/scripts/codex_wsl_headless.py [OPTIONS] [PROMPT]
+```
+
+Supports the same model, effort, sandbox, schema, worktree, and resume options as `codex_headless.py`, plus WSL-specific controls:
+- `--prompt-file`: Path to prompt file (Windows or WSL path).
+- `-m, --model`: `gpt-6.2-sol` (default), `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6-luna`.
+- `-e, --effort`: `low`, `medium`, `high` (default), `xhigh`, `max`, `ultra`, `persistent`.
+- `-s, --sandbox`: `read-only`, `workspace-write` (default), `danger-full-access` (requires `--allow-full-access`); `--dangerously-bypass` passes `--dangerously-bypass-approvals-and-sandbox`.
+- `-C, --cd, --cwd`: Working directory (Windows drive path, WSL UNC, or POSIX path; translated to `/mnt/<drive>/...`).
+- `--add-dir`, `--worktree`, `--ephemeral`, `-i/--image`, `--output-schema`, `-c/--config`, `--resume <THREAD_ID>` / `--fork <THREAD_ID>`: Same semantics as the native Codex runner.
+- `--wsl-distro` / `--codex-bin`: Override WSL distribution or `codex` binary path inside WSL.
+- `--no-env-note`: Skip the Windows-mount environment note (`git.exe`, `dotnet.exe`, `</dev/null`).
+- `--timeout`: Outer subprocess and Linux `timeout -k 10s` limit in seconds (default: 1800).
+- `--out-dir` / `--dry-run`: Explicit artifact directory or preview `dispatch.sh` without executing.
+
+### Example: WSL Dry-Run on a Windows Checkout
+```bash
+python "skills/codex-wsl-headless/scripts/codex_wsl_headless.py" \
+  -m gpt-6.3-astra \
+  -e high \
+  -C "E:\Projects\trishul-tactical-engine" \
+  --dry-run \
+  --prompt-file "briefs/wsl-gate.md"
+```
+
+---
+
+## 5. Antigravity Headless Runner (`agy_headless.py`)
 
 ### Parameter Matrix
 ```bash
@@ -113,7 +147,7 @@ python "skills/agy-headless/scripts/agy_headless.py" \
 
 ---
 
-## 5. Antigravity WSL Headless & Swarm Runner (`agy_wsl_headless.py`)
+## 6. Antigravity WSL Headless & Swarm Runner (`agy_wsl_headless.py`)
 
 ### Parameter Matrix
 ```bash
@@ -121,7 +155,7 @@ python skills/agy-wsl-headless/scripts/agy_wsl_headless.py [OPTIONS] [PROMPT]
 ```
 
 - `--prompt-file`: Path to prompt file.
-- `-m, --model`: Antigravity model name (optional; uses `agy` default if omitted).
+- `-m, --model`: Antigravity model name (default: `gemini-4-helium-high`).
 - `-e, --effort`: `low`, `medium`, `high`, `xhigh`, `max`.
 - `--mode`: `accept-edits`, `auto`, `plan`.
 - `--output-format`: `text`, `json`, `stream-json`.
@@ -147,7 +181,7 @@ python "skills/agy-wsl-headless/scripts/agy_wsl_headless.py" \
 
 ---
 
-## 6. Claude Headless Runner (`claude_headless.py`)
+## 7. Claude Headless Runner (`claude_headless.py`)
 
 ### Parameter Matrix
 ```bash
@@ -185,7 +219,42 @@ python "skills/claude-headless/scripts/claude_headless.py" \
 
 ---
 
-## 7. Execution Telemetry (`result.json`)
+## 8. OpenCode Headless Runner (`opencode_headless.py`)
+
+### Parameter Matrix
+```bash
+python skills/opencode-headless/scripts/opencode_headless.py [OPTIONS] [PROMPT]
+```
+
+- `--prompt-file`: Path to task brief / prompt file.
+- `-m, --model`: Model in `provider/model` format (default: `openai/gpt-6.3-astra`; also `openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`, or any `provider/model#variant`).
+- `-e, --effort, --variant`: `low`, `medium`, `high` (default), `max`; automatically mapped to OpenCode's native `#variant` syntax.
+- `--format`: `default` or `json`.
+- `--auto` (default) / `--no-auto`: Auto-approve tool execution permissions not explicitly denied.
+- `--thinking`: Show model thinking blocks in output.
+- `--archived` (default) / `--no-archived`: Mark session as archived to keep session lists clean.
+- `--agent`: Specify an agent persona.
+- `-w, --worktree [NAME]`: Start the session in an isolated git worktree.
+- `-f, --file`: Attach a file path to context (repeatable).
+- `-s, --session <SESSION_ID>` / `-c, --continue` / `--fork`: Continue or fork a session.
+- `--title`: Session title; `--standalone`: run with a private server instead of the background service.
+- `-C, --cd, --cwd`: Working directory root.
+- `--timeout`: Timeout in seconds (default: 1800).
+- `--out-dir` / `--dry-run`: Explicit artifact directory or print the constructed command without invoking OpenCode.
+
+### Example: High-Effort Analysis with Worktree Isolation
+```bash
+python "skills/opencode-headless/scripts/opencode_headless.py" \
+  -m openai/gpt-6.3-astra \
+  -e max \
+  -w \
+  -C "<repo_dir>" \
+  "Analyze this algorithm for race conditions and propose a thread-safe refactor."
+```
+
+---
+
+## 9. Execution Telemetry (`result.json`)
 
 All runners produce a standardized `result.json` in their run directory:
 ```json

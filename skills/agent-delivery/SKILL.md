@@ -40,7 +40,7 @@ Providers:
 | `claude-native` | The driver starts a fresh subagent on the slot's model with the brief as its prompt. With `--headless`, runs `claude -p` instead (for a non-Claude driver). |
 | `codex` | `codex-headless`, with the slot's model, effort and sandbox. |
 | `agy` | `agy-headless`, with the slot's model, effort and mode. |
-| `agy-wsl` | `agy-wsl-headless`: the same Antigravity CLI run inside WSL, which has its own quota. Same slot syntax as `agy` (`agy-wsl:gemini-4-hydrogen-high:high`). Needs `wsl.exe` and a signed-in `agy` in WSL. The runner tells the worker to use `git.exe` (and `"/mnt/c/Program Files/dotnet/dotnet.exe"` if needed), always with `</dev/null`, because native WSL git cannot read Windows worktrees and WSL has no git-lfs or dotnet. It runs with `--output-format json`, so the thread id is the Antigravity conversation id; its `ok`/`failed` status is logged as `success`/`error`. |
+| `agy-wsl` | `agy-wsl-headless`: the same Antigravity CLI run inside WSL, which has its own quota. Same slot syntax as `agy` (`agy-wsl:gemini-4-helium-high:high`). Needs `wsl.exe` and a signed-in `agy` in WSL. The runner tells the worker to use `git.exe` (and `"/mnt/c/Program Files/dotnet/dotnet.exe"` if needed), always with `</dev/null`, because native WSL git cannot read Windows worktrees and WSL has no git-lfs or dotnet. It runs with `--output-format json`, so the thread id is the Antigravity conversation id; its `ok`/`failed` status is logged as `success`/`error`. |
 | `claude-advisor` | The driver's built-in advisor tool if it has one; otherwise `claude -p` with `--headless`. |
 
 ## Commands

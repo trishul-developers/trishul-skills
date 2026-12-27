@@ -1,10 +1,10 @@
 {
   "version": "4.3.0",
   "description": "Consolidated catalog of high-leverage agent skills across platform workflows, headless runners, and project bridges.",
-  "total_skills": 15,
+  "total_skills": 18,
   "categories": {
-    "headless": 4,
-    "platform": 5,
+    "headless": 6,
+    "platform": 6,
     "projects": 6
   },
   "skills": [
@@ -37,11 +37,38 @@
     },
     {
       "name": "codex-headless",
-      "description": "Execute OpenAI Codex non-interactively via `codex exec` with precise control over model (gpt-6.2-sol, gpt-6.1-terra, gpt-6.2-astra, gpt-6-luna), reasoning effort (low, medium, high, xhigh, max, ultra), sandbox permissions (read-only, workspace-write, danger-full-access), structured JSON output schemas, directory context, git worktrees, image inputs, and thread resumption.",
+      "description": "Execute OpenAI Codex non-interactively via `codex exec` with precise control over model (gpt-6.2-sol, gpt-6.3-astra, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna), reasoning effort (low, medium, high, xhigh, max, ultra, persistent), sandbox permissions (read-only, workspace-write, danger-full-access), structured JSON output schemas, directory context, git worktrees, image inputs, and thread resumption.",
       "category": "headless",
       "local_path": "skills/codex-headless",
       "has_scripts": true,
       "has_references": false,
+      "has_tests": true
+    },
+    {
+      "name": "codex-wsl-headless",
+      "description": "Execute OpenAI Codex (`codex exec`) inside WSL (Ubuntu) non-interactively from Windows or WSL with precise control over model (gpt-6.2-sol, gpt-6.3-astra, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna), reasoning effort (low, medium, high, xhigh, max, ultra, persistent), sandbox permissions (read-only, workspace-write, danger-full-access), structured JSON output schemas, Windows-to-WSL path translation, quote-safe `bash -l -s` stdin dispatch, git worktrees, image inputs, and thread resumption.",
+      "category": "headless",
+      "local_path": "skills/codex-wsl-headless",
+      "has_scripts": true,
+      "has_references": false,
+      "has_tests": true
+    },
+    {
+      "name": "opencode-headless",
+      "description": "Execute OpenCode non-interactively via `opencode run` with granular control over models (openai/gpt-6.3-astra, openai/gpt-6.2-sol, openai/gpt-6.2-astra, provider/model#variant), reasoning effort (low, medium, high, max), permission auto-approval (--auto), thinking blocks, git worktree isolation, session continuation/forking, and structured telemetry.",
+      "category": "headless",
+      "local_path": "skills/opencode-headless",
+      "has_scripts": true,
+      "has_references": false,
+      "has_tests": true
+    },
+    {
+      "name": "acemusic",
+      "description": "Generates full songs (48 kHz stereo, up to 10 minutes) locally with ACE Music V1 Flash from a text description and optional lyrics via the `acemusic` CLI. Also covers songs (same melody/chords, new style/voice), regenerates from a point, and manages the local song library (upload, list, show, export, edit). Use when asked to make, compose, generate or cover a song or instrumental, or manage ACE Music songs. Not for editing existing audio files, speech, or text to speech.",
+      "category": "platform",
+      "local_path": "skills/acemusic",
+      "has_scripts": true,
+      "has_references": true,
       "has_tests": true
     },
     {

@@ -2,17 +2,17 @@
 
 Welcome to the central **AIAgent Skill Hub** (`trishul-skills`). This repository serves as the authoritative catalog, cross-platform bridge, and production skill library across **Anthropic Claude Code**, **OpenAI Codex**, **Google Antigravity (AGY)**, and **OpenCode**.
 
-All generic vendor-bundled, official marketplace, and duplicate speculative skills have been purged or consolidated. This repository currently maintains **15 active custom skills and script-backed harnesses** (plus **9 retired skills** preserved under `skills/archive/`), engineered to reduce agent turns and repetitive work while maintaining high engineering quality.
+All generic vendor-bundled, official marketplace, and duplicate speculative skills have been purged or consolidated. This repository currently maintains **18 active custom skills and script-backed harnesses** (plus **8 retired skills** preserved under `skills/archive/`), engineered to reduce agent turns and repetitive work while maintaining high engineering quality.
 
 ---
 
 ## 1. Quick Overview
 
-- **Total Active Skills Registered**: **15 skills** in [`catalog.json`](./catalog.json)
-- **Universal Headless CLI Runners**: 4 execution harnesses directly in [`skills/`](./skills) (`agy-headless`, `agy-wsl-headless`, `claude-headless`, `codex-headless`)
-- **Consolidated Platform Skills**: 5 skills directly in [`skills/`](./skills) (`agent-delivery`, `agy-quota`, `codex-quota`, `github-pr-workflow`, `unity-pipeline`)
+- **Total Active Skills Registered**: **18 skills** in [`catalog.json`](./catalog.json)
+- **Universal Headless CLI Runners**: 6 execution harnesses directly in [`skills/`](./skills) (`agy-headless`, `agy-wsl-headless`, `claude-headless`, `codex-headless`, `codex-wsl-headless`, `opencode-headless`)
+- **Consolidated Platform Skills**: 6 skills directly in [`skills/`](./skills) (`acemusic`, `agent-delivery`, `agy-quota`, `codex-quota`, `github-pr-workflow`, `unity-pipeline`)
 - **Project-Specific Skills**: 6 custom skills in [`skills/projects/`](./skills/projects) (`chatgpt-role-bridge`, `ingest-staging-zips`, `tte-asset-pipeline`, `tte-content-pipeline`, `tte-golden-recapture`, `tte-phase-evidence`)
-- **Archived Skills**: 9 retired hub/legacy skills in `skills/archive/` (excluded from `catalog.json` and `validate_skills.py`)
+- **Archived Skills**: 8 retired hub/legacy skills in `skills/archive/` (excluded from `catalog.json` and `validate_skills.py`)
 
 ---
 
@@ -20,7 +20,7 @@ All generic vendor-bundled, official marketplace, and duplicate speculative skil
 
 ```
 trishul-skills/
-  ├── catalog.json                             # Machine-readable registry of all 15 active skills
+  ├── catalog.json                             # Machine-readable registry of all 18 active skills
   ├── README.md                                # Master repository documentation
   ├── scripts/
   │     ├── sync_skills.py                     # Synchronize & rebuild catalog from skills/
@@ -29,6 +29,7 @@ trishul-skills/
   │     └── tests/
   │           └── test_deploy_global_skills.py # Unit tests for deployment & cross-agent rules
   ├── skills/
+  │     ├── acemusic/                         # Official ACE Music V1 Flash agent skill (vendored) + batch cue helper
   │     ├── agent-delivery/                    # One-driver multi-model delivery workflow, brief templates & runlog
   │     ├── agy-headless/                      # Universal runner & SKILL.md for `agy -p`
   │     ├── agy-quota/                         # Antigravity quota, credits & model availability checker
@@ -36,7 +37,9 @@ trishul-skills/
   │     ├── claude-headless/                   # Universal runner & SKILL.md for `claude -p`
   │     ├── codex-headless/                    # Universal runner & SKILL.md for `codex exec`
   │     ├── codex-quota/                       # Non-interactive Codex rate limit & quota checker (`codex app-server`)
+  │     ├── codex-wsl-headless/                # WSL runner & SKILL.md for `codex exec`
   │     ├── github-pr-workflow/                # Unified PR comment watcher, safe posting, CI digest, ci wait & git ops
+  │     ├── opencode-headless/                 # Universal runner & SKILL.md for `opencode run`
   │     ├── unity-pipeline/                    # Unified lock, compile, contract audit, test & gate pipeline
   │     ├── projects/                          # Project-specific custom skills
   │     │     ├── chatgpt-role-bridge/         # Persistent cloud role bridge (agent-control-plane)
@@ -139,6 +142,13 @@ Fast offline validation of register JSON, unit vocabulary, and 32-bit FNV-1a `De
 python skills/projects/tte-content-pipeline/scripts/validate_content_asset.py --key plc.mbt.a
 ```
 *Docs*: [`skills/projects/tte-content-pipeline/SKILL.md`](./skills/projects/tte-content-pipeline/SKILL.md)
+
+### F. Local Game Music & SFX (`acemusic`)
+Vendors the official ACE Music V1 Flash agent skill (SKILL.md plus CLI, service, workflow and HTTP API references) and adds a manifest-driven batch helper for game music, loops and SFX:
+```powershell
+python skills/acemusic/scripts/ace_cues.py cues.json --dry-run
+```
+*Docs*: [`skills/acemusic/SKILL.md`](./skills/acemusic/SKILL.md)
 
 ---
 

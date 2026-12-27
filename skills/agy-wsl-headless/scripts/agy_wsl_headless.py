@@ -30,6 +30,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
 
+DEFAULT_MODEL = "gemini-4-helium-high"
 DEFAULT_SWARM_PRINT_TIMEOUT = "300s"
 DEFAULT_SUBPROCESS_TIMEOUT = 1800
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
@@ -195,7 +196,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     )
     ap.add_argument("prompt", nargs="?", help="Prompt text, or '-' to read from stdin.")
     ap.add_argument("--prompt-file", help="Path to a prompt markdown/text file.")
-    ap.add_argument("-m", "--model", help="Antigravity model name (optional; uses agy default if omitted).")
+    ap.add_argument("-m", "--model", default=DEFAULT_MODEL, help=f"Antigravity model name (default: {DEFAULT_MODEL}).")
     ap.add_argument("-e", "--effort", choices=EFFORTS, help="Reasoning effort level.")
     ap.add_argument("--mode", choices=MODES, help="Execution mode (accept-edits, auto, plan).")
     ap.add_argument("--output-format", choices=FORMATS, help="Output format (text, json, stream-json).")

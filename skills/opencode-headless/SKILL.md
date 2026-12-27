@@ -1,6 +1,6 @@
 ---
 name: opencode-headless
-description: Execute OpenCode non-interactively via `opencode run` with granular control over models (provider/model#variant), reasoning effort (low, medium, high, max), permission auto-approval (--auto), thinking blocks, git worktree isolation, session continuation/forking, and structured telemetry.
+description: Execute OpenCode non-interactively via `opencode run` with granular control over models (openai/gpt-6.3-astra, openai/gpt-6.2-sol, openai/gpt-6.2-astra, provider/model#variant), reasoning effort (low, medium, high, max), permission auto-approval (--auto), thinking blocks, git worktree isolation, session continuation/forking, and structured telemetry.
 compatibility: Requires OpenCode CLI (opencode) on PATH or installed. Tested on Windows/WSL with OpenCode 2.2+.
 tags: [opencode, headless, cli, execution, multi-agent, automation, reasoning-effort]
 ---
@@ -11,8 +11,8 @@ This skill provides an automated, non-interactive execution harness for OpenCode
 
 ## Core Capabilities
 - **Model Selection & Reasoning Effort**:
-  - Direct provider and model specification: `--model <provider/model>` (e.g. `anthropic/claude-3-7-sonnet`, `openai/o3-mini`, `google/gemini-2.5-pro`).
-  - Granular reasoning effort / variant control: `--effort <low|medium|high|max>`, automatically mapped to OpenCode's native `#variant` syntax (e.g. `openai/o3-mini#high`).
+  - Direct provider and model specification: `--model <provider/model>` (e.g. `openai/gpt-6.3-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`, `anthropic/claude-sonnet-5-5`, `google/gemini-2.5-pro`).
+  - Granular reasoning effort / variant control: `--effort <low|medium|high|max>`, automatically mapped to OpenCode's native `#variant` syntax (e.g. `openai/gpt-6.3-astra#max`).
   - Native inline format support: pass `--model provider/model#variant` directly.
 - **Autonomous Execution & Permissions**:
   - `--auto`: Auto-approves tool execution and shell actions not explicitly forbidden.
@@ -34,11 +34,11 @@ This skill provides an automated, non-interactive execution harness for OpenCode
 
 ## Quickstart Recipes
 
-### 1. High-Effort Reasoning Task
+### 1. High-Effort Reasoning Task (`openai/gpt-6.3-astra#max`)
 ```bash
-python "scripts/opencode_headless.py" \
-  -m openai/o3-mini \
-  -e high \
+python "<skill-dir>/scripts/opencode_headless.py" \
+  -m openai/gpt-6.3-astra \
+  -e max \
   -C "<repo_dir>" \
   "Analyze this algorithm for race conditions and propose a thread-safe refactor."
 ```
@@ -82,8 +82,8 @@ python "scripts/opencode_headless.py" \
 
 ### 6. Dry-Run Verification (0 Quota Spent)
 ```bash
-python "scripts/opencode_headless.py" \
-  -m openai/o3-mini -e high --dry-run "Test verification"
+python "<skill-dir>/scripts/opencode_headless.py" \
+  -m openai/gpt-6.3-astra -e max --dry-run "Test verification"
 ```
 
 ## Telemetry and Artifacts

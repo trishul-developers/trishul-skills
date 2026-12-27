@@ -33,7 +33,7 @@ DEFAULT_MODEL = "gpt-6.2-sol"
 DEFAULT_EFFORT = "high"
 DEFAULT_SANDBOX = "workspace-write"
 DEFAULT_TIMEOUT = 1800  # 30 minutes
-EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra")
+EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra", "persistent")
 SANDBOXES = ("read-only", "workspace-write", "danger-full-access")
 
 EXIT_OK = 0

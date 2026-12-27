@@ -39,7 +39,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-DEFAULT_MODEL = "anthropic/claude-3-7-sonnet"
+DEFAULT_MODEL = "openai/gpt-6.3-astra"
 DEFAULT_EFFORT = "high"
 DEFAULT_TIMEOUT = 1800  # 30 minutes
 MAX_INLINE_CHARS = 16000

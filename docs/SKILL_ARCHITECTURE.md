@@ -1,12 +1,12 @@
 # Cross-Platform AI Agent Skill Architecture
 
-This document provides a comparative architectural breakdown of skill systems across Anthropic Claude Code, OpenAI Codex, and Google Antigravity (AGY).
+This document provides a comparative architectural breakdown of skill systems across Anthropic Claude Code, OpenAI Codex, Google Antigravity (AGY), and OpenCode.
 
 ---
 
 ## 1. Skill Concept and Common Anatomy
 
-Across all three ecosystems, a **Skill** is a self-contained unit of specialized procedural knowledge, tooling, and execution protocols that extends an AI agent's baseline capabilities.
+Across these ecosystems, a **Skill** is a self-contained unit of specialized procedural knowledge, tooling, and execution protocols that extends an AI agent's baseline capabilities.
 
 A canonical skill bundle consists of:
 ```
@@ -32,16 +32,16 @@ tags: [<taxonomy-tags>]
 
 ## 2. Platform Comparison Matrix
 
-| Dimension | Anthropic Claude Code | OpenAI Codex | Google Antigravity (AGY) |
-|---|---|---|---|
-| **Primary Discovery Root** | `~/.claude/skills/`, plugin manifests | `~/.codex/skills/`, plugin cache | `~/.gemini/config/skills/`, builtin skills |
-| **Project-Level Root** | `.claude/skills/`, `.agents/skills/` | `.agents/skills/`, `.codex/skills/` | `<repo>/.gemini/skills/`, `.agents/skills/` |
-| **Interactive Invocation** | Slash command (e.g. `/skill-name`) or autonomous triggering | Slash command / intent detection | Dynamic tool matching / skill prompt injection |
-| **Non-Interactive Headless Mode** | `claude -p "<prompt>"` / `--print` | `codex exec "<prompt>"` | `agy -p="<prompt>"` / `--print` |
-| **Reasoning Effort Tuning** | Built into model tiers (Haiku / Sonnet / Opus) | `--config model_reasoning_effort="<low\|medium\|high\|ultra>"` | `--effort <low\|medium\|high\|xhigh\|max>` |
-| **Sandboxing & Permissions** | `--allowed-tools`, `--dangerously-skip-permissions` | `-s <read-only\|workspace-write\|danger-full-access>` | `--mode <auto\|accept-edits\|plan>`, `--dangerously-skip-permissions` |
-| **Output Contracts** | `--output-format <text\|json\|stream-json>`, `--json-schema` | `--output-schema <file>`, `--json`, `-o <file>` | `--output-format <text\|json>`, `--json-schema` |
-| **Session Continuity** | `--resume <session-id>`, `--continue` | `codex exec resume <thread-id>`, `--fork` | `--conversation <id>`, `--continue` |
+| Dimension | Anthropic Claude Code | OpenAI Codex | Google Antigravity (AGY) | OpenCode |
+|---|---|---|---|---|
+| **Primary Discovery Root** | `~/.claude/skills/`, plugin manifests | `~/.codex/skills/`, plugin cache | `~/.gemini/config/skills/`, builtin skills | `~/.config/opencode/skills/` |
+| **Project-Level Root** | `.claude/skills/`, `.agents/skills/` | `.agents/skills/`, `.codex/skills/` | `<repo>/.gemini/skills/`, `.agents/skills/` | `.opencode/skills/`, `.agents/skills/` |
+| **Interactive Invocation** | Slash command (e.g. `/skill-name`) or autonomous triggering | Slash command / intent detection | Dynamic tool matching / skill prompt injection | Slash command / agent skill loading |
+| **Non-Interactive Headless Mode** | `claude -p "<prompt>"` / `--print` | `codex exec "<prompt>"` | `agy -p="<prompt>"` / `--print` | `opencode run "<prompt>"` |
+| **Reasoning Effort Tuning** | Built into model tiers (Haiku / Sonnet / Opus) | `--config model_reasoning_effort="<low\|medium\|high\|ultra\|persistent>"` | `--effort <low\|medium\|high\|xhigh\|max>` | `provider/model#<low\|medium\|high\|max>` |
+| **Sandboxing & Permissions** | `--allowed-tools`, `--dangerously-skip-permissions` | `-s <read-only\|workspace-write\|danger-full-access>` | `--mode <auto\|accept-edits\|plan>`, `--dangerously-skip-permissions` | `--auto` / `--no-auto` |
+| **Output Contracts** | `--output-format <text\|json\|stream-json>`, `--json-schema` | `--output-schema <file>`, `--json`, `-o <file>` | `--output-format <text\|json>`, `--json-schema` | `--format <default\|json>` |
+| **Session Continuity** | `--resume <session-id>`, `--continue` | `codex exec resume <thread-id>`, `--fork` | `--conversation <id>`, `--continue` | `-s <session-id>`, `-c`, `--fork` |
 
 ---
 
@@ -68,9 +68,12 @@ Claude Code employs tool-level authorization:
 
 ## 4. Cross-Provider Skill Interoperability
 
-Because each CLI exposes slightly different flags and stdin requirements, this repository introduces three universal headless runners in `skills/`:
+Because each CLI exposes slightly different flags and stdin requirements, this repository introduces six universal headless runners in `skills/`:
 1. `codex-headless`: Wraps `codex exec`.
-2. `agy-headless`: Wraps `agy -p`.
-3. `claude-headless`: Wraps `claude -p`.
+2. `codex-wsl-headless`: Wraps `codex exec` inside WSL with Windows-to-WSL path translation and quote-safe `bash -l -s` dispatch.
+3. `agy-headless`: Wraps `agy -p`.
+4. `agy-wsl-headless`: Wraps `agy -p` inside WSL (native `swarm` orchestration).
+5. `claude-headless`: Wraps `claude -p`.
+6. `opencode-headless`: Wraps `opencode run`.
 
 These runners normalize inputs, manage process lifecycles, handle Windows-specific limits, and output uniform `result.json` audit files.

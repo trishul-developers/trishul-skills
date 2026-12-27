@@ -16,7 +16,7 @@ Executes Google Antigravity (`agy -p`) inside WSL (Ubuntu) from Windows PowerShe
 
 ## Flags
 - `prompt` / `--prompt-file <FILE>`: Task prompt inline, `-` for stdin, or file path.
-- `-m, --model <MODEL>`: Antigravity model name (uses `agy` default if omitted).
+- `-m, --model <MODEL>`: Antigravity model name (default: `gemini-4-helium-high`).
 - `-e, --effort <LEVEL>`: `low`, `medium`, `high`, `xhigh`, `max`.
 - `--mode <MODE>`: `accept-edits`, `auto`, `plan`.
 - `--output-format <FMT>`: `text`, `json`, `stream-json`.
@@ -75,4 +75,4 @@ Every run records artifacts under `%TEMP%/agy-wsl-headless-runs/<stamp>-<id>/` (
 - `response.md` and `last_message.md`: the response text (the `response` field when the output is JSON).
 
 ## Use from agent-delivery
-Slots with provider `agy-wsl` (for example `agy-wsl:gemini-4-hydrogen-high:high`) run this runner. Install it beside `agent-delivery`. Tests: `python -m unittest discover -s tests`.
+Slots with provider `agy-wsl` (for example `agy-wsl:gemini-4-helium-high:high`) run this runner. Install it beside `agent-delivery`. Tests: `python -m unittest discover -s tests`.

@@ -32,6 +32,7 @@ PROJECTS_DIR = SKILLS_DIR / "projects"
 
 # Core universal / platform skills (under skills/*)
 PLATFORM_SKILL_NAMES = [
+    "acemusic",
     "agent-delivery",
     "agy-headless",
     "agy-quota",
@@ -39,7 +40,9 @@ PLATFORM_SKILL_NAMES = [
     "claude-headless",
     "codex-headless",
     "codex-quota",
+    "codex-wsl-headless",
     "github-pr-workflow",
+    "opencode-headless",
     "unity-pipeline",
 ]
 
@@ -47,9 +50,10 @@ PLATFORM_SKILL_NAMES = [
 # `.agents/skills` is shared by Codex and Antigravity, so exclude their self-headless skills by default.
 SELF_HEADLESS_SKILLS = {
     "claude": {"claude-headless"},
-    "codex": {"codex-headless"},
+    "codex": {"codex-headless", "codex-wsl-headless"},
     "antigravity": {"agy-headless", "agy-wsl-headless"},
-    "agents": {"agy-headless", "agy-wsl-headless", "codex-headless"},
+    "opencode": {"opencode-headless"},
+    "agents": {"agy-headless", "agy-wsl-headless", "codex-headless", "codex-wsl-headless"},
 }
 
 
@@ -90,7 +94,6 @@ OBSOLETE_GLOBAL_SKILLS = {
     "hub-messenger",
     "pr-handoff-lifecycle",
     "engineering-orchestrator",
-    "opencode-headless",
     "tte-batch-brief",
     "tte-batch-review",
     "tte-phase-merge",

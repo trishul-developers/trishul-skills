@@ -1,15 +1,15 @@
 # Custom Agent Skills Registry & Taxonomy
 
-This document catalogs and classifies the **15 active custom skills and script-backed harnesses** maintained in this repository across Claude, Codex, Antigravity, and active projects (`trishul-tactical-engine`, `tte-art-staging`, `agent-control-plane`). All generic vendor-bundled, official marketplace, and duplicate speculative skills have been purged or consolidated (with **9 retired skills** preserved under `skills/archive/`).
+This document catalogs and classifies the **18 active custom skills and script-backed harnesses** maintained in this repository across Claude, Codex, Antigravity, OpenCode, and active projects (`trishul-tactical-engine`, `tte-art-staging`, `agent-control-plane`). All generic vendor-bundled, official marketplace, and duplicate speculative skills have been purged or consolidated (with **8 retired skills** preserved under `skills/archive/`).
 
 ---
 
 ## 1. High-Level Summary by Category
 
 ```mermaid
-pie title Custom Skills Distribution by Category (15 Active)
-    "Universal Headless Runners (4)" : 4
-    "Consolidated Platform Skills (5)" : 5
+pie title Custom Skills Distribution by Category (18 Active)
+    "Universal Headless Runners (6)" : 6
+    "Consolidated Platform Skills (6)" : 6
     "Project-Specific Skills (6)" : 6
 ```
 
@@ -23,16 +23,19 @@ pie title Custom Skills Distribution by Category (15 Active)
 2. **[`agy-wsl-headless`](../skills/agy-wsl-headless/SKILL.md)**: WSL runner for `agy -p` with native `swarm` orchestration, Windows-to-WSL path translation, and quote-safe stdin dispatch.
 3. **[`claude-headless`](../skills/claude-headless/SKILL.md)**: Universal runner for `claude -p` (model tiers, allowed tools, system prompts, decoupled stdin bypasses 3s stall, bare execution).
 4. **[`codex-headless`](../skills/codex-headless/SKILL.md)**: Universal runner for `codex exec` (model selection, reasoning effort, sandboxing, schemas, worktrees, thread resumption).
+5. **[`codex-wsl-headless`](../skills/codex-wsl-headless/SKILL.md)**: WSL runner for `codex exec` with Windows-to-WSL path translation, quote-safe `bash -l -s` stdin dispatch, and `git.exe`/`dotnet.exe` guidance on `/mnt` checkouts.
+6. **[`opencode-headless`](../skills/opencode-headless/SKILL.md)**: Universal runner for `opencode run` (provider/model selection, `#variant` effort mapping, `--auto` permissions, git worktree isolation, session continuation/forking).
 
 ---
 
 ### B. Consolidated Platform Skills (`skills/`)
 *High-leverage, script-backed tools consolidating multi-turn manual processes into single-turn automated workflows directly in the root skills directory.*
-1. **[`agent-delivery`](../skills/agent-delivery/SKILL.md)**: One-driver multi-model delivery workflow, brief templates, cross-provider review rules, and `.local/delivery/runlog.jsonl` runlog.
-2. **[`agy-quota`](../skills/agy-quota/SKILL.md)**: Real-time Antigravity rate-limit, credit pool, and per-model quota checker against the local language server.
-3. **[`codex-quota`](../skills/codex-quota/SKILL.md)**: Non-interactive OpenAI Codex rate-limit and rolling window checker via `codex app-server --stdio`.
-4. **[`github-pr-workflow`](../skills/github-pr-workflow/SKILL.md)**: Unified GitHub PR operations consolidating pure-Python REST API tooling (`scripts/gh_helper.py`), role watcher (`scripts/gh_watch.py`), handoff poller (`scripts/pr_handoff_router_poll.py`), CI failure digests, `ci wait`, and git verification.
-5. **[`unity-pipeline`](../skills/unity-pipeline/SKILL.md)**: Unified Unity C# pipeline (`scripts/unity_pipeline.py`) featuring `OSLock` advisory machine-wide locking, exact `ProjectVersion` editor resolution, `<1s` static pre-check, fast C# compilation, batchmode testing, NUnit 3 XML report parsing, failure log extraction, and composite phase gates.
+1. **[`acemusic`](../skills/acemusic/SKILL.md)**: Vendored ACE Music V1 Flash skill (CLI, service, workflow and HTTP API references) plus a manifest-driven batch cue helper (`scripts/ace_cues.py`) for game music, loops and SFX.
+2. **[`agent-delivery`](../skills/agent-delivery/SKILL.md)**: One-driver multi-model delivery workflow, brief templates, cross-provider review rules, and `.local/delivery/runlog.jsonl` runlog.
+3. **[`agy-quota`](../skills/agy-quota/SKILL.md)**: Real-time Antigravity rate-limit, credit pool, and per-model quota checker against the local language server.
+4. **[`codex-quota`](../skills/codex-quota/SKILL.md)**: Non-interactive OpenAI Codex rate-limit and rolling window checker via `codex app-server --stdio`.
+5. **[`github-pr-workflow`](../skills/github-pr-workflow/SKILL.md)**: Unified GitHub PR operations consolidating pure-Python REST API tooling (`scripts/gh_helper.py`), role watcher (`scripts/gh_watch.py`), handoff poller (`scripts/pr_handoff_router_poll.py`), CI failure digests, `ci wait`, and git verification.
+6. **[`unity-pipeline`](../skills/unity-pipeline/SKILL.md)**: Unified Unity C# pipeline (`scripts/unity_pipeline.py`) featuring `OSLock` advisory machine-wide locking, exact `ProjectVersion` editor resolution, `<1s` static pre-check, fast C# compilation, batchmode testing, NUnit 3 XML report parsing, failure log extraction, and composite phase gates.
 
 ---
 
